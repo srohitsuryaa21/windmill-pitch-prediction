@@ -1,94 +1,45 @@
-# 🌬️ Windmill Pitch Prediction & Error Correction with Adaptive Control
+# Predicting wind turbine blade pitch
 
-**Author:** Rohit Suryaa Saravanan  
-**Institution:** SRM Institute of Science and Technology, Chennai, India  
-**Based on:** IEEE ICEMCE 2023 Paper  
-**DOI:** [10.1109/ICEMCE57940.2023.10433983](https://doi.org/10.1109/ICEMCE57940.2023.10433983)
+Just below 11 m/s, the simulated turbine asks for almost −2.5° of pitch. At 11 m/s, the target jumps to 0°. A straight line has a hard time with that corner.
 
----
+I built this [notebook](windmill_pitch_prediction.ipynb) to see how much of the pitch rule a model could recover from noisy readings, and how much a second model could improve the first.
 
-## 📌 About This Project
+![The simulated pitch target stays at zero below 4 m/s, falls towards minus 2.5 degrees, then jumps to zero at 11 m/s and rises to 18 degrees at 25 m/s.](docs/pitch-curve.svg)
 
-This notebook is an **extended and iterative implementation** of the following published IEEE paper:
+The curve comes directly from `generate_turbine_data`. The open circle marks the left limit. The filled circle is the value the generator uses at rated wind speed.
 
-> *"Windmill Pitch Prediction And Error Correction With Adaptive Control And Current Generation Analysis Using Data Analysis"*  
-> M.S.Minu, Sharan S, **Rohit Suryaa S**, Jovan Titus J  
-> 2023 International Conference on Energy, Materials, and Communication Engineering (ICEMCE), Madurai, India
+## What the second model adds
 
-The original paper established the core methodology and reported results using a simulation-based adaptive control system. After publication, several **iterations and improvements** were made to this implementation to make it more robust, reproducible, and scalable using modern machine learning techniques.
+I trained XGBoost on 26 inputs, including wind speed, measured pitch, rotor speed and recent readings. A smaller XGBoost model then learned the first model’s training residuals. At prediction time I added its correction to the first estimate.
 
----
+| Model | Mean absolute error | Root mean square error |
+|---|---:|---:|
+| Linear regression | 0.1732° | 0.2369° |
+| XGBoost | 0.0045° | 0.0224° |
+| XGBoost with residual correction | **0.0041°** | **0.0196°** |
 
-## 🔄 Updates from the Original Paper
+Most of the improvement came from fitting the bend in the curve. The second pass shaved another **0.0004°** off the mean absolute error in the saved run.
 
-| Aspect | Original Paper | This Implementation |
-|--------|---------------|---------------------|
-| Data interval | Hourly samples | **10-minute intervals** (higher resolution) |
-| Turbine spec | General wind turbine | **3 × 250 kW machines** (real field spec) |
-| Prediction model | Rule-based adaptive control simulation | **XGBoost ML model** |
-| Error correction | Adaptive control rules | **Data-driven residual corrector** |
-| Feature set | Pitch angle + power output | **26 engineered features** (lag, rolling, temporal, physics) |
-| Validation | Results reported in paper | **Fully reproduced programmatically** |
+## Reading the results
 
----
+The notebook generates 180 days of ten-minute readings for three simulated 250 kW turbines. Wind speed defines the target and also enters the model. That makes this a test of how closely the model can reproduce a known rule at the current instant.
 
-## 📊 Key Results (Consistent with Paper)
+After feature engineering, the first 62,196 rows train the model and the last 15,549 form the test set. Rows are grouped by turbine, so the test set comes from the end of the third turbine’s series. A field trial would need independent measurements and a common time cutoff across machines.
 
-| Metric | Existing System | Proposed System |
-|--------|----------------|-----------------|
-| Forecasting Error Rate | 8.6% | **2.3%** |
-| Prediction Accuracy | — | **96%** |
-| Energy Output (sample day) | 841.54 kWh | **1019.41 kWh** |
-| Energy Gain | — | **+177.88 kWh (+21%)** |
-| Turbines | 3 × 250 kW | 3 × 250 kW |
-| Data Duration | 6 months | 6 months |
+The final energy chart assumes a **21% uplift** by multiplying the baseline by 1.21. The pitch predictions alone cannot establish a gain in electricity generation.
 
----
+## Reproduce the experiment
 
-## 🏗️ System Architecture (from paper)
+The [notebook](windmill_pitch_prediction.ipynb) generates its own inputs with a fixed seed. Run the cells in order. No turbine data download is needed.
 
-The 5-layer architecture described in the paper is implemented as follows:
+```sh
+python -m pip install jupyterlab numpy pandas matplotlib seaborn scikit-learn xgboost
+python -m jupyter lab windmill_pitch_prediction.ipynb
+```
 
-- **Layer 1 — Data Collection:** Synthetic simulation of 3 × 250kW turbine sensors (wind speed, pitch angle, rotor RPM, power output, temperature)
-- **Layer 2 — Data Preprocessing:** Data cleaning + 26 engineered features (lag features, rolling statistics, temporal encoding, physics interactions)
-- **Layer 3 — Analysis & Prediction:** XGBoost pitch angle prediction model + residual error correction layer
-- **Layer 4 — Control & Optimization:** Adaptive corrector trained on prediction residuals, power output simulation
-- **Layer 5 — Reporting & Feedback:** Visualisations, model comparison, energy output improvement charts
+## Research
 
----
+This is a follow-up to the paper I co-authored with M. S. Minu, Sharan S and Jovan Titus J at IEEE ICEMCE 2023. The table above reports the notebook experiment.
 
-## 🛠️ Tech Stack
-
-| Category | Tools |
-|----------|-------|
-| Language | Python 3.10+ |
-| ML Models | XGBoost, Scikit-learn |
-| Data Processing | Pandas, NumPy |
-| Visualisation | Matplotlib, Seaborn |
-| Environment | Jupyter Notebook / Google Colab |
-
----
-
-## 📂 Repository Structure ##
-
-windmill-pitch-prediction/
-│
-├── windmill_pitch_prediction.ipynb   # Main notebook
-└── README.md                         # This file
-
----
-
-## 📖 Citation
-
-If you use or reference this work, please cite the original paper:
-
-
----
-
-## 📬 Contact
-
-**Rohit Suryaa Saravanan**  
-📧 Rohitsuryaas21@gmail.com  
-🔗 [LinkedIn](https://www.linkedin.com/in/rohit-suryaa-saravanan-197b33303/)  
-📍 Fulda, Germany
+[Windmill Pitch Prediction and Error Correction with Adaptive Control and Current Generation Analysis Using Data Analysis](https://doi.org/10.1109/ICEMCE57940.2023.10433983)
 
