@@ -5,7 +5,7 @@ const [data, bin] = await Promise.all([get('data.json'), get('trees.bin')]);
 const m = createModels(data, bin);
 const N = data.series.wind_speed.length - data.warmup, t0 = Date.parse(data.start.replace(' ', 'T') + 'Z') + data.warmup * 6e5;
 const time = i => new Date(t0 + i * 6e5).toLocaleString('en-GB', {weekday:'short', hour:'2-digit', minute:'2-digit', timeZone:'UTC'});
-const NAMES = [['optimal','Right angle','#ece8df'],['linear','Linear model','var(--s2)'],['adaptive','XGBoost + correction','var(--s1)']];
+const NAMES = [['optimal','Right angle','#ece8df'],['linear','Linear model','var(--s3)'],['adaptive','XGBoost + correction','var(--s1)']];
 let gust = 0, len = 6, at = 150, now = 150, out, timer;
 $('#key').innerHTML = NAMES.map(([, n, c]) => `<span><i class="sw" style="background:${c}"></i>${n}</span>`).join('');
 
@@ -23,7 +23,7 @@ function draw() {
   line($('#angle'), {...X, y:[lo, hi * 1.05], yFmt:v => num(v, 1) + '°', tipY:v => num(v, 2) + '°', label:'Blade angle over three days', rules:[{x:now, label:'', end:now > N * .8}],
     series:NAMES.map(([k, name, color]) => ({name, color, pts:pts(k), width:k === 'optimal' ? 4 : 1.8}))});
   line($('#wind'), {...X, y:[0, Math.max(14, ...out.wind) + 1], yFmt:v => num(v), tipY:v => num(v, 1) + ' m/s', label:'Wind speed', rules:[{x:now, label:''}],
-    series:[{name:'Wind, m/s', color:'var(--s3)', pts:pts('wind')}]});
+    series:[{name:'Wind, m/s', color:'var(--s2)', pts:pts('wind')}]});
 }
 function step() {
   $('#when').textContent = time(now);

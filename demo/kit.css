@@ -2,7 +2,8 @@
 @font-face{font-family:Manrope;src:url(manrope.woff2) format('woff2');font-weight:200 800;font-display:swap}
 @font-face{font-family:Instrument;src:url(serif.woff2) format('woff2');font-display:swap}
 :root{color-scheme:dark;--bg:#0d0d0c;--card:#171715;--card-2:#22221f;--line:#ffffff1a;--text:#ece8df;--text-2:#c3bfb6;--dim:#99958c;
---accent:#ff8a65;--s1:#338ced;--s2:#e76624;--s3:#00a888;--good:#0aac23;--bad:#eb6263;--r:14px}
+/* one accent: orange marks the point, cream the comparison, quieter tones the rest */
+--accent:#ff4d1f;--s1:var(--accent);--s2:#ece8df;--s3:#8f8a80;--s4:#ffb08f;--s5:#b5482a;--good:var(--text);--bad:var(--accent);--r:14px}
 *{box-sizing:border-box;scrollbar-width:thin;scrollbar-color:#ffffff2e transparent}[hidden]{display:none!important}
 html,body{height:100%;margin:0}
 body{background:var(--bg);color:var(--text);font:14px/1.5 Manrope,system-ui,sans-serif;display:flex;flex-direction:column;min-width:320px}
@@ -29,7 +30,7 @@ p{margin:0;color:var(--text-2)}small,.dim{color:var(--dim);font-size:12.5px}
 label.f{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;color:var(--text-2)}
 label.f output{color:var(--text);font-weight:650;font-variant-numeric:tabular-nums}
 label.f input,label.f select{grid-column:1/-1;width:100%}
-input[type=range]{accent-color:var(--accent);height:22px;margin:0}
+input[type=checkbox]{accent-color:var(--accent)}input[type=range]{accent-color:var(--accent);height:22px;margin:0}
 select,input[type=text],input[type=number],input[type=date],textarea{background:var(--card-2);border:1px solid var(--line);border-radius:9px;padding:8px 10px;width:100%}
 .btn{border:1px solid var(--line);background:var(--card-2);border-radius:99px;padding:7px 14px;cursor:pointer;font-size:13px;line-height:1.3}
 .btn:hover{border-color:#ffffff40}.btn.on,.btn.main{background:var(--accent);border-color:var(--accent);color:#0d0d0c;font-weight:650}
