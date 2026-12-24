@@ -1,5 +1,7 @@
 # Predicting wind turbine blade pitch
 
+**[Try the live demo](https://srohitsuryaa21.github.io/windmill-pitch-prediction/)**
+
 Just below 11 m/s, the simulated turbine asks for almost −2.5° of pitch. At 11 m/s, the target jumps to 0°. A straight line has a hard time with that corner.
 
 I built this [notebook](windmill_pitch_prediction.ipynb) to see how much of the pitch rule a model could recover from noisy readings, and how much a second model could improve the first.
