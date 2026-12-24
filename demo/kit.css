@@ -10,7 +10,7 @@ body{background:var(--bg);color:var(--text);font:14px/1.5 Manrope,system-ui,sans
 a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .top{display:flex;align-items:center;gap:14px;padding:0 24px;height:56px;border-bottom:1px solid var(--line);flex:none}
-.top b{font-weight:650;white-space:nowrap}.top i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+.top b{font-weight:650;white-space:nowrap}.top img{flex:none}
 .top span{color:var(--dim);font-size:13px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .top nav{margin-left:auto;display:flex;gap:8px;flex:none}
 .top nav a{display:inline-flex;align-items:center;height:32px;padding:0 13px;border:1px solid var(--line);border-radius:99px;text-decoration:none;font-size:13px;line-height:1;white-space:nowrap}
